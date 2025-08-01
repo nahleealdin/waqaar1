@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>أحاديث نبوية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif; /* استخدام خط Cairo */
+      background-color: #1a1a1a; /* لون خلفية داكن جداً */
+      color: #e0e0e0; /* لون نص فاتح ليتناسب مع الخلفية الداكنة */
+      margin: 0;
+      padding: 0;
+      direction: rtl;
+      font-size: 20px;
+      line-height: 1.8;
+    }
+
+    /* الشريط العلوي الجديد (Header) */
+    .top-navbar {
+        background-color: #0d0d0d; /* خلفية داكنة جداً للشريط العلوي */
+        padding: 15px 30px; /* مسافة داخلية معقولة */
+        display: flex; /* لترتيب العناصر جنباً إلى جنب */
+        justify-content: flex-end; /* محاذاة الروابط إلى اليمين */
+        align-items: center;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.5); /* ظل لإعطاء عمق */
+        flex-wrap: wrap; /* للسماح للروابط بالالتفاف على الشاشات الصغيرة */
+    }
+
+    .top-navbar a {
+        color: #e0e0e0; /* لون نص فاتح للروابط */
+        text-decoration: none;
+        margin-left: 20px; /* مسافة بين الروابط */
+        font-size: 1.1em;
+        padding: 8px 15px;
+        border-radius: 5px;
+        transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .top-navbar a:hover {
+        background-color: #2a2a2a; /* لون خلفية عند التحويم */
+        color: #00bcd4; /* لون أزرق مميز عند التحويم */
+    }
+
+    .top-navbar .active-link { /* لتمييز الرابط النشط */
+        background-color: #009688; /* لون مميز للرابط النشط */
+        color: #ffffff;
+        font-weight: bold;
+    }
+    
+    .content {
+      padding: 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+    .hadith {
+      background-color: #2a2a2a; /* لون خلفية داكن لبطاقات الحديث */
+      border-right: 6px solid #009688; /* يمكن الإبقاء على هذا الخط الأخضر المميز */
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3); /* ظل أعمق */
+      border-radius: 10px;
+      position: relative;
+      font-size: 20px;
+      color: #e0e0e0; /* لون النص داخل الحديث فاتح */
+      overflow: hidden; /* لحل مشكلة تعويم الأزرار */
+    }
+    footer {
+      background-color: #0d0d0d; /* لون خلفية أغمق للفوتر */
+      text-align: center;
+      padding: 15px;
+      color: #909090; /* لون نص رمادي فاتح */
+      font-size: 16px;
+      border-top: 1px solid #333; /* إضافة حدود علوية بسيطة */
+    }
+    .copy-btn {
+      margin-top: 10px;
+      padding: 8px 15px; /* زيادة حجم الزر قليلاً */
+      background-color: #009688; /* لون يتناسق مع الهيدر والحدود */
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background-color 0.3s ease;
+      float: left; /* لجعل الزر يطفو */
+    }
+    .copy-btn:hover {
+      background-color: #00796b; /* لون أغمق عند التحويم */
+    }
+    /* .count-button أنماط هذا الزر غير ضرورية هنا لأنها غير مستخدمة في هذا الملف */
+    .count-button {
+      background-color: #00bcd4; /* لون أزرق فاتح */
+      border: none;
+      padding: 8px 15px;
+      margin-right: 5px;
+      border-radius: 6px;
+      cursor: pointer;
+      color: white; /* إضافة لون النص ليكون أبيض */
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-navbar">
+    <a href="index.html">الرئيسية</a>
+    <a href="الصباح.html">أذكار الصباح</a>
+    <a href="مساء.html">أذكار المساء</a>
+    <a href="احاديث.html" class="active-link">أحاديث</a> </div>
+
+  <div class="content">
+
+    <div class="hadith">
+      <p>قال رسول الله ﷺ: «مَن سلك طريقًا يلتمس فيه علمًا سهَّل الله له به طريقًا إلى الجنة» – رواه مسلم.</p>
+      <button class="copy-btn" onclick="copyText(this)">📋 نسخ الحديث</button>
+    </div>
+
+    <div class="hadith">
+      <p>قال رسول الله ﷺ: «الكلمة الطيبة صدقة» – متفق عليه.</p>
+      <button class="copy-btn" onclick="copyText(this)">📋 نسخ الحديث</button>
+    </div>
+
+    <div class="hadith">
+      <p>قال رسول الله ﷺ: «لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه» – رواه البخاري ومسلم.</p>
+      <button class="copy-btn" onclick="copyText(this)">📋 نسخ الحديث</button>
+    </div>
+
+    <div class="hadith">
+      <p>قال رسول الله ﷺ: «الدال على الخير كفاعله» – رواه الترمذي.</p>
+      <button class="copy-btn" onclick="copyText(this)">📋 نسخ الحديث</button>
+    </div>
+
+    <div class="hadith">
+      <p>قال رسول الله ﷺ: «من قال: سبحان الله وبحمده، في يوم مائة مرة، حُطَّت خطاياه وإن كانت مثل زبد البحر» – رواه البخاري ومسلم.</p>
+      <button class="copy-btn" onclick="copyText(this)">📋 نسخ الحديث</button>
+    </div>
+
+  </div>
+
+  <footer>
+    المصدر: صحيح الأحاديث النبوية - جميع الحقوق محفوظة ©
+  </footer>
+
+  <script>
+    // هذه الدالة ستنسخ النص داخل الفقرة <p> السابقة للزر الذي تم النقر عليه
+    function copyText(buttonElement) { // تم تغييرها لاستقبال buttonElement
+        // احصل على العنصر الأب (div.hadith)
+        const hadithDiv = buttonElement.closest('.hadith');
+        // ابحث عن الفقرة <p> داخل هذا العنصر الأب
+        const paragraphToCopy = hadithDiv.querySelector('p');
+
+        if (paragraphToCopy) {
+            const text = paragraphToCopy.textContent.trim(); // استخدام trim لإزالة المسافات البيضاء الزائدة
+
+            // استخدام Clipboard API الحديث لنسخ النص
+            navigator.clipboard.writeText(text).then(() => {
+                // تغيير نص الزر للتأكيد
+                const originalButtonText = buttonElement.textContent;
+                buttonElement.textContent = '✅ تم النسخ!';
+                setTimeout(() => {
+                    buttonElement.textContent = originalButtonText;
+                }, 2000); // يعود النص الأصلي بعد ثانيتين
+            }).catch(err => {
+                console.error('فشل في نسخ النص: ', err);
+                // في حالة فشل Clipboard API (مثلاً، بسبب قيود المتصفح)، يمكن استخدام الطريقة القديمة
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+
+                const originalButtonText = buttonElement.textContent;
+                buttonElement.textContent = '✅ تم النسخ (قديم)!';
+                setTimeout(() => {
+                    buttonElement.textContent = originalButtonText;
+                }, 2000);
+            });
+        }
+    }
+  </script>
+
+</body>
+</html>

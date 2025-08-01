@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>waqaar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #1a1a1a; /* خلفية داكنة جداً */
+      color: #e0e0e0; /* لون نص فاتح */
+      margin: 0;
+      padding: 0;
+      direction: rtl;
+      font-size: 20px;
+      line-height: 1.8;
+    }
+
+    /* شريط التنقل العلوي الجديد */
+    .top-navbar {
+        background-color: #0d0d0d; /* خلفية داكنة جداً للشريط العلوي */
+        padding: 26px 664px; /* مسافة داخلية */
+        display: flex; /* لترتيب العناصر جنباً إلى جنب */
+        justify-content: flex-end; /* محاذاة العناصر إلى اليمين */
+        align-items: center;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.5); /* ظل بسيط لإعطاء عمق */
+        flex-wrap: wrap; /* للسماح للروابط بالالتفاف في الشاشات الصغيرة */
+    }
+
+    .top-navbar a {
+        color: #e0e0e0; /* لون نص فاتح للروابط */
+        text-decoration: none;
+        margin-left: 25px; /* مسافة بين الروابط */
+        font-size: 1.1em;
+        padding: 8px 15px;
+        border-radius: 5px;
+        transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .top-navbar a:hover {
+        background-color: #2a2a2a; /* لون خلفية عند التحويم */
+        color: #00bcd4; /* لون أزرق مميز عند التحويم */
+    }
+
+    .top-navbar .active-link { /* لتمييز الرابط النشط، يمكنك تطبيقه يدوياً أو بـ JS */
+        background-color: #009688; /* لون مميز للرابط النشط */
+        color: #ffffff;
+        font-weight: bold;
+    }
+
+    /* باقي الأنماط كما كانت مع التعديلات السابقة */
+    .content {
+      padding: 20px;
+      max-width: 900px;
+      margin: auto;
+      text-align: right; /* محاذاة النص داخل المحتوى لليمين */
+    }
+
+    .zekr {
+      background-color: #2a2a2a; /* لون خلفية داكن لبطاقات الذكر */
+      border-right: 6px solid #009688;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      border-radius: 10px;
+      position: relative;
+      font-size: 20px;
+      color: #e0e0e0;
+      overflow: hidden; /* لحل مشكلة تعويم الأزرار */
+    }
+    .zekr strong {
+      font-size: 22px;
+      color: #009688;
+    }
+    .zekr h3 {
+        color: #e0e0e0;
+    }
+
+    /* تحديث لأزرار النسخ والعداد */
+    .copy-btn, .count-button {
+        float: left; /* للحفاظ على ترتيبهما */
+        margin-top: 10px;
+        padding: 10px 18px;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 18px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        transition: background-color 0.3s ease;
+        color: white; /* تأكيد لون النص أبيض */
+    }
+
+    .copy-btn {
+        background-color: #009688;
+        margin-left: 10px; /* مسافة بينهما */
+    }
+    .copy-btn:hover {
+        background-color: #00796b;
+    }
+
+    .count-button {
+        background-color: #00bcd4;
+    }
+    .count-button:hover:not(:disabled) {
+        background-color: #00a2be;
+    }
+    .count-button:disabled {
+        background-color: #4caf50;
+        cursor: default;
+    }
+
+    /* إضافة clear بعد الأزرار داخل الـzekr لمنع تعويم العناصر التالية */
+    .zekr::after {
+        content: "";
+        display: table;
+        clear: both;
+    }
+
+    footer {
+      background-color: #0d0d0d;
+      text-align: center;
+      padding: 15px;
+      color: #909090;
+      font-size: 16px;
+      border-top: 1px solid #333;
+    }
+    footer a {
+        color: #00bcd4; /* لون الروابط في الفوتر */
+        text-decoration: none;
+    }
+    footer a:hover {
+        text-decoration: underline;
+    }
+    footer p, footer section {
+        color: #e0e0e0; /* تأكيد أن النصوص في الفوتر فاتحة */
+    }
+
+    p {
+        color: #e0e0e0;
+    }
+    hr {
+        border-color: #444;
+    }
+
+    /* Media Queries للتجاوبية الأساسية */
+    @media (max-width: 768px) {
+        .top-navbar {
+            flex-direction: column; /* جعل الروابط عمودية في الشاشات الصغيرة */
+            padding: 21px 664px;
+            align-items: stretch; /* تمتد لتملأ العرض */
+        }
+        .top-navbar a {
+            margin: 5px 0; /* مسافة عمودية بين الروابط */
+            text-align: center;
+            border-bottom: 1px solid #333; /* خط فاصل بين الروابط */
+        }
+        .top-navbar a:last-child {
+            border-bottom: none; /* إزالة الخط من آخر رابط */
+        }
+        .content {
+            padding: 15px;
+        }
+        .zekr {
+            padding: 15px;
+            font-size: 18px;
+        }
+        .zekr strong {
+            font-size: 20px;
+        }
+        .copy-btn, .count-button {
+            padding: 8px 15px;
+            font-size: 16px;
+            width: calc(50% - 15px); /* لجعل الأزرار تأخذ نصف العرض تقريباً */
+            box-sizing: border-box; /* لضمان أن البادينغ لا يزيد العرض */
+            float: left; /* للحفاظ على الترتيب في سطر واحد */
+        }
+        .copy-btn {
+            margin-left: 5px; /* مسافة أصغر */
+        }
+        .count-button {
+            margin-left: 5px;
+        }
+    }
+  </style>
+</head>
+<body>
+
+    <div class="top-navbar" >
+        <a href="index.html" class="active-link">الرئيسية</a> <a href="الصباح.html">أذكار الصباح</a>
+        <a href="مساء.html">أذكار المساء</a>
+        <a href="احدايث.html">أحاديث</a>
+        <!-- <a href="#">القرار القرار</a>
+        <a href="#">رؤيتي</a>
+        <a href="#">اعدادات التوي</a>
+        <a href="#">افكار</a>
+        <a href="#">افكار الصباح</a>
+        <a href="#">المباشر</a> -->
+    </div>
+
+    <div class="content">
+
+        <div class="zekr">
+            <h3 style="text-align: center; "> بسم الله الرحمن الرحيم
+            <br>
+            هذا الموقع أُنشئ ابتغاء وجه الله تعالى، ليكون صدقةً جاريةً عني وعن أحبّتي، ولكل من ساهم أو نشر أو قرأ أو انتفع.
+
+            نسعى من خلال هذا العمل إلى نشر الأحاديث النبوية الصحيحة، وتيسير الوصول إلى سنة النبي ﷺ لكل مسلم ومسلمة في أي وقت ومن أي مكان.
+
+            فكما قال رسول الله ﷺ:
+            "من دلّ على خيرٍ فله مثل أجر فاعله."
+
+            ونسأل الله أن يجعل هذا العمل في ميزان حسناتنا، وأن ينفع به العباد، ويجعله نورًا لنا في قبورنا وبعد مماتنا.
+
+            لا تنسونا من صالح دعائكم، وشارِكوا الموقع ليعمّ الأجر والنفع، فالدال على الخير كفاعله 🌿
+            </h3>
+        </div>
+        <p style="text-align: center;">🌟 فضل نشر العلم في الإسلام </p>
+        <hr>
+        <div>
+
+            <div class="zekr">
+            1. ثوابٌ دائم لا ينقطع: <br>
+            قال رسول الله ﷺ: <br>
+            "إذا مات ابن آدم انقطع عمله إلا من ثلاث: صدقة جارية، أو علم يُنتفع به، أو ولد صالح يدعو له"
+            📚 رواه مسلم
+            👉 نشر العلم من الأعمال التي تبقى بعد موت الإنسان وتدرّ عليه الحسنات باستمرار.
+            </div>
+            <div>
+
+                <div class="zekr">
+            <p>4. خير الناس أنفعهم للناس: <br>
+            قال النبي ﷺ: <br>
+            "خير الناس أنفعهم للناس" <br>
+            📚 رواه الطبراني <br>
+            👉 من أنفع الناس من يُعلم غيره، ويفتح له أبواب الفهم والهداية.</p>
+                </div>
+            </div>
+            <div>
+                <div class="zekr">
+                <p>3. يرتقي بصاحبه عند الله: <br>
+                قال تعالى: <br>
+                {يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ} <br>
+                📖 سورة المجادلة: 11
+                👉 نشر العلم سبب في رفعة الدرجات في الدنيا والآخرة.</p>
+                </div>
+            </div>
+
+            <div class="zekr">
+            <p>4. الدال على الخير كفاعله: <br>
+            قال ﷺ: <br>
+            "من دل على خير فله مثل أجر فاعله" <br>
+            📚 رواه مسلم <br>
+            👉 كل من عمل بعلمك أو استفاد منه، فلك مثل أجره دون أن ينقص من أجره شيء.
+            </p>
+            </div>
+
+            <div class="zekr">5. العلم نور وهداية: <br>
+            العلم يُخرج الناس من الظلمات إلى النور، وينير لهم الطريق، ويقيهم من الجهل والضلال. <br>
+            </div>
+
+            <div class="zekr">✨ خلاصة القول: <br>
+            نشر العلم من أجلِّ الأعمال وأعظم القُربات إلى الله، وهو صدقة جارية تبقى آثارها في الدنيا حتى بعد وفاة الإنسان، وتكون سببًا في هداية الناس وإصلاح المجتمعات.
+            </div>
+            <hr>
+        </div>
+    </div>
+
+    <h4 style="font-size: 25px ; text-align: center; "> قريبا ساقوم باضافة المزيد من الخيارات مثل القران الكريم وتنزيل اصوات القران  <br>اسالو الله لي التوفيق</h4>
+
+    <footer style="background: #007568;" >
+        <div>
+           <a href="https://wa.me/message/VU6HFBHZDIXCO1">    <p style="color: black; font-size: 25px;text-align: right  ;"> للتواصل واتساب
+        </a>
+      <section style="color: rgb(0, 0, 0); font-size: 25px;text-align: right  ;"> nhlymnzr@gmail.com
+
+      </section>
+     </div>
+    <section style="color: black; font-size: 25px;  ;"> جميع الحقوق محفوظة © - حصن المسلم</section>
+    </footer>
+
+  <script>
+    // الدوال الخاصة بأزرار العداد والنسخ (كما هي أو معدلة قليلاً)
+    document.querySelectorAll('.count-button').forEach(button => {
+      button.addEventListener('click', () => {
+        let count = parseInt(button.dataset.count);
+        if (count > 1) {
+          count--;
+          button.dataset.count = count;
+          button.textContent = count;
+        } else {
+          button.disabled = true;
+          button.textContent = '✔️ تم';
+        }
+      });
+    });
+
+    // دالة لنسخ النص:
+    function copyText(buttonElement) {
+        const zekrDiv = buttonElement.closest('.zekr');
+        const paragraphToCopy = zekrDiv.querySelector('p');
+
+        if (paragraphToCopy) {
+            const text = paragraphToCopy.textContent.trim();
+            navigator.clipboard.writeText(text).then(() => {
+                const originalButtonText = buttonElement.textContent;
+                buttonElement.textContent = '✅ تم النسخ!';
+                setTimeout(() => {
+                    buttonElement.textContent = originalButtonText;
+                }, 2000);
+            }).catch(err => {
+                console.error('فشل في نسخ النص: ', err);
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+
+                const originalButtonText = buttonElement.textContent;
+                buttonElement.textContent = '✅ تم النسخ (قديم)!';
+                setTimeout(() => {
+                    buttonElement.textContent = originalButtonText;
+                }, 2000);
+            });
+        }
+    }
+  </script>
+
+</body>
+</html>
